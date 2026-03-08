@@ -61,15 +61,16 @@ class GeneralAgent:
         if not user_id:
             raise ValueError("User ID is required")
 
-        # create session
-        session_service, session = await self.get_session(user_id, self.session_id)
-
+    def get_llm_agent(self):
+        """
+        Build and return the orchestrator LlmAgent synchronously.
+        """
         # build specialist sub-agents
-        mental_health_agent = MentalHealthAgent(self.user, self.session_id);
-        orthopedics_agent = OrthopedicAgent(self.user, self.session_id);
+        mental_health_agent = MentalHealthAgent(self.user, self.session_id)
+        orthopedics_agent = OrthopedicAgent(self.user, self.session_id)
 
         # tools
-        tools = getConversationsListTool();
+        tools = getConversationsListTool()
         
         # create the orchestrator agent with sub-agents
         orchestrator = LlmAgent(
@@ -86,6 +87,22 @@ class GeneralAgent:
             ),
             tools=tools
         )
+        return orchestrator
+
+    async def get_agent(self):
+        """
+        Build the orchestrator agent with specialist sub-agents and return the runner.
+        """
+        user_id = self.user.get("id")
+
+        if not user_id:
+            raise ValueError("User ID is required")
+
+        # create session
+        session_service, session = await self.get_session(user_id, self.session_id)
+
+        # create the agent
+        orchestrator = self.get_llm_agent()
 
         # opik tracer
         tracer = OpikTracer(

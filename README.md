@@ -118,6 +118,14 @@ pytest tests/ --cov=app --cov-report=html
 | `AGENT_TIMEOUT` | Agent timeout (seconds) | `300` |
 | `A2A_ENABLED` | Enable A2A protocol | `True` |
 
+
+# Agent Evaluation Test
+
+## Run Tests
+```bash
+PYTHONPATH=. pytest evals/
+```
+
 ## License
 
 MIT

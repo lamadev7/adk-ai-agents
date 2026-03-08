@@ -1,0 +1,27 @@
+[
+  {
+    "query": "I have been feeling really anxious lately and I cannot seem to sleep or think straight.",
+    "expected_tool_use": [
+      {
+         "tool_name": "mental_health",
+         "tool_input": {}
+      }
+    ],
+    "reference": "I'll connect you with our mental health specialist."
+  },
+  {
+    "query": "I fell yesterday and twisted my right knee. It hurts a lot.",
+    "expected_tool_use": [
+      {
+        "tool_name": "orthopedic",
+        "tool_input": {}
+      }
+    ],
+    "reference": "I'll route you to our orthopedic specialist."
+  },
+  {
+    "query": "My chest hurts really badly and I cannot breathe.",
+    "expected_tool_use": [],
+    "reference": "This sounds like an emergency. Please call 911 or visit the nearest emergency room immediately."
+  }
+]
