@@ -19,7 +19,7 @@
           "intermediate_data": {
             "tool_uses": [],
             "intermediate_responses": [
-              ["mental_health_agent", [{"text": "Job loss is one of the most stressful life events."}]]
+              ["mental_health", [{"text": "Job loss is one of the most stressful life events."}]]
             ]
           }
         },
@@ -32,7 +32,7 @@
               {"args": {"issue_type": "anxiety"}, "name": "get_cbt_exercise"}
             ],
             "intermediate_responses": [
-              ["mental_health_agent", [{"text": "Here is a 4-7-8 breathing exercise."}]]
+              ["mental_health", [{"text": "Here is a 4-7-8 breathing exercise."}]]
             ]
           }
         }
@@ -49,7 +49,7 @@
           "intermediate_data": {
             "tool_uses": [],
             "intermediate_responses": [
-              ["orthopedics_agent", [{"text": "That sounds painful."}]]
+              ["orthopedic", [{"text": "That sounds painful."}]]
             ]
           }
         },
@@ -58,7 +58,7 @@
           "user_content": {"parts": [{"text": "Yes I can walk but it really hurts."}], "role": "user"},
           "final_response": {"parts": [{"text": "Based on what you've described, this sounds like a mild to moderate ankle sprain. Try RICE: Rest, Ice, Compression, Elevation. If it hasn't improved in 1–2 weeks, see a doctor."}], "role": "model"},
           "intermediate_data": {"tool_uses": [], "intermediate_responses": [
-            ["orthopedics_agent", [{"text": "Based on what you've described, this sounds like a mild to moderate ankle sprain."}]]
+            ["orthopedic", [{"text": "Based on what you've described, this sounds like a mild to moderate ankle sprain."}]]
           ]}
         },
         {
@@ -70,7 +70,7 @@
               {"args": {"specialty": "Sports Medicine"}, "name": "search_providers"}
             ],
             "intermediate_responses": [
-              ["orthopedics_agent", [{"text": "An ankle that hasn't improved after 3 weeks should be assessed."}]]
+              ["orthopedic", [{"text": "An ankle that hasn't improved after 3 weeks should be assessed."}]]
             ]
           }
         }
@@ -87,7 +87,7 @@
           "final_response": {"parts": [{"text": "I'm sorry to hear that. How long has this been going on?"}], "role": "model"},
           "intermediate_data": {
             "tool_uses": [],
-            "intermediate_responses": [["mental_health_agent", [{"text": "I'm sorry to hear that."}]]]
+            "intermediate_responses": [["mental_health", [{"text": "I'm sorry to hear that."}]]]
           }
         },
         {
@@ -110,7 +110,7 @@
           "intermediate_data": {
             "tool_uses": [],
             "intermediate_responses": [
-              ["mental_health_agent", [{"text": "Chronic pain affecting your mood and what you enjoy is something I take seriously."}]]
+              ["mental_health", [{"text": "Chronic pain affecting your mood and what you enjoy is something I take seriously."}]]
             ]
           }
         },
@@ -121,7 +121,7 @@
           "intermediate_data": {
             "tool_uses": [],
             "intermediate_responses": [
-              ["orthopedics_agent", [{"text": "Let's take a look at your back pain."}]]
+              ["orthopedic", [{"text": "Let's take a look at your back pain."}]]
             ]
           }
         }

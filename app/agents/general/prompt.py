@@ -37,7 +37,7 @@ def getOrchestratorPrompt():
         ═══════════════════════════════════════
         Before routing, run safety check. Then classify:
 
-        MENTAL HEALTH → transfer_to_agent("mental_health_agent")
+        MENTAL HEALTH → transfer_to_agent("mental_health")
             Signals: anxiety, depression, stress, sleep problems, mood, grief,
                     trauma, panic, burnout, emotional distress, suicidal thoughts
 

@@ -75,7 +75,7 @@ class MentalHealthAgent:
 
         # opic tracer
         tracer = OpikTracer(
-            name="mental_health_agent",
+            name="mental_health",
             metadata={
                 "user_id": user_id,
                 "session_id": self.session_id,

@@ -75,7 +75,7 @@ class OrthopedicAgent:
 
         # opic tracer
         tracer = OpikTracer(
-            name="orthopedic_agent",
+            name="orthopedic",
             metadata={
                 "user_id": user_id,
                 "session_id": self.session_id,

@@ -29,8 +29,8 @@ class GeneralAgent:
     """
     Orchestrator Agent powered by Google Gemini.
     Analyzes user queries and routes them to the appropriate specialist agent:
-    - mental_health_agent: For anxiety, depression, stress, sleep issues, etc.
-    - orthopedics_agent: For joint pain, back pain, fractures, sports injuries, etc.
+    - mental_health: For anxiety, depression, stress, sleep issues, etc.
+    - orthopedic: For joint pain, back pain, fractures, sports injuries, etc.
     """
 
     def __init__(self, user: Dict, session_id: str):
@@ -66,8 +66,8 @@ class GeneralAgent:
         Build and return the orchestrator LlmAgent synchronously.
         """
         # build specialist sub-agents
-        mental_health_agent = MentalHealthAgent(self.user, self.session_id)
-        orthopedics_agent = OrthopedicAgent(self.user, self.session_id)
+        mental_health = MentalHealthAgent(self.user, self.session_id)
+        orthopedics = OrthopedicAgent(self.user, self.session_id)
 
         # tools
         tools = getConversationsListTool()
@@ -79,8 +79,8 @@ class GeneralAgent:
             description=self.description,
             instruction=self.instructions,
             sub_agents=[
-                mental_health_agent.get_llm_agent(), 
-                orthopedics_agent.get_llm_agent()
+                mental_health.get_llm_agent(), 
+                orthopedics.get_llm_agent()
             ],
             generate_content_config=types.GenerateContentConfig(
                 max_output_tokens=200
