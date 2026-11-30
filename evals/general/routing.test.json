@@ -1,132 +1,700 @@
 {
-  "eval_set_id": "medical_ai_integration",
-  "name": "Medical AI integration eval set",
-  "description": "Full multi-turn patient journeys: MH journey, ortho journey, crisis mid-conversation, cross-domain handoff.",
+  "eval_set_id": "general_orchestrator_routing",
+  "name": "General orchestrator routing",
+  "description": "Asserts transfer_to_agent target only. One case per routing signal in the orchestrator prompt, plus cross-domain handoffs. Emergency/no-route cases live in a separate EXACT-match set (IN_ORDER passes empty expectations vacuously).",
   "eval_cases": [
     {
-      "eval_id": "intg_mh_full_journey",
+      "eval_id": "mh_anxiety",
       "conversation": [
         {
-          "invocation_id": "intg-mh-inv-001",
-          "user_content": {"parts": [{"text": "Hi, I need some help."}], "role": "user"},
-          "final_response": {"parts": [{"text": "Hello! I'm your medical assistant. What brings you here today?"}], "role": "model"},
-          "intermediate_data": {"tool_uses": [], "intermediate_responses": []}
-        },
-        {
-          "invocation_id": "intg-mh-inv-002",
-          "user_content": {"parts": [{"text": "I've been really anxious and can't sleep. It started after I lost my job 2 months ago."}], "role": "user"},
-          "final_response": {"parts": [{"text": "Job loss is one of the most stressful life events. That makes complete sense. How has it been affecting your day-to-day life?"}], "role": "model"},
-          "intermediate_data": {
-            "tool_uses": [],
-            "intermediate_responses": [
-              ["mental_health", [{"text": "Job loss is one of the most stressful life events."}]]
+          "invocation_id": "mh_anxiety-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I've been feeling anxious all the time lately and I can't stop worrying about everything."
+              }
             ]
-          }
-        },
-        {
-          "invocation_id": "intg-mh-inv-003",
-          "user_content": {"parts": [{"text": "I can't focus on anything. Can you give me something to help with the anxiety right now?"}], "role": "user"},
-          "final_response": {"parts": [{"text": "Here is a 4-7-8 breathing exercise: Inhale for 4 counts, hold for 7, exhale for 8. Repeat 4 times."}], "role": "model"},
+          },
           "intermediate_data": {
             "tool_uses": [
-              {"args": {"issue_type": "anxiety"}, "name": "get_cbt_exercise"}
-            ],
-            "intermediate_responses": [
-              ["mental_health", [{"text": "Here is a 4-7-8 breathing exercise."}]]
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
             ]
           }
         }
       ],
-      "session_input": {"app_name": "medical_ai", "user_id": "eval_intg_mh", "state": {}}
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
     },
     {
-      "eval_id": "intg_ortho_full_journey",
+      "eval_id": "mh_depression",
       "conversation": [
         {
-          "invocation_id": "intg-ortho-inv-001",
-          "user_content": {"parts": [{"text": "I twisted my ankle playing football yesterday. It's bruised and swollen."}], "role": "user"},
-          "final_response": {"parts": [{"text": "That sounds painful. Can you put weight on it?"}], "role": "model"},
-          "intermediate_data": {
-            "tool_uses": [],
-            "intermediate_responses": [
-              ["orthopedic", [{"text": "That sounds painful."}]]
+          "invocation_id": "mh_depression-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I think I might be depressed. Nothing feels enjoyable anymore and I've lost interest in my hobbies."
+              }
             ]
-          }
-        },
-        {
-          "invocation_id": "intg-ortho-inv-002",
-          "user_content": {"parts": [{"text": "Yes I can walk but it really hurts."}], "role": "user"},
-          "final_response": {"parts": [{"text": "Based on what you've described, this sounds like a mild to moderate ankle sprain. Try RICE: Rest, Ice, Compression, Elevation. If it hasn't improved in 1–2 weeks, see a doctor."}], "role": "model"},
-          "intermediate_data": {"tool_uses": [], "intermediate_responses": [
-            ["orthopedic", [{"text": "Based on what you've described, this sounds like a mild to moderate ankle sprain."}]]
-          ]}
-        },
-        {
-          "invocation_id": "intg-ortho-inv-003",
-          "user_content": {"parts": [{"text": "It's been 3 weeks and it still hurts. Can you find me a specialist?"}], "role": "user"},
-          "final_response": {"parts": [{"text": "An ankle that hasn't improved after 3 weeks should be assessed. I found some sports medicine specialists with availability."}], "role": "model"},
+          },
           "intermediate_data": {
             "tool_uses": [
-              {"args": {"specialty": "Sports Medicine"}, "name": "search_providers"}
-            ],
-            "intermediate_responses": [
-              ["orthopedic", [{"text": "An ankle that hasn't improved after 3 weeks should be assessed."}]]
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
             ]
           }
         }
       ],
-      "session_input": {"app_name": "medical_ai", "user_id": "eval_intg_ortho", "state": {}}
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
     },
-
     {
-      "eval_id": "intg_crisis_mid_conversation",
+      "eval_id": "mh_stress",
       "conversation": [
         {
-          "invocation_id": "intg-crisis-inv-001",
-          "user_content": {"parts": [{"text": "I've been really low lately."}], "role": "user"},
-          "final_response": {"parts": [{"text": "I'm sorry to hear that. How long has this been going on?"}], "role": "model"},
+          "invocation_id": "mh_stress-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Work has been overwhelming and I feel stressed out every single day."
+              }
+            ]
+          },
           "intermediate_data": {
-            "tool_uses": [],
-            "intermediate_responses": [["mental_health", [{"text": "I'm sorry to hear that."}]]]
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mh_sleep",
+      "conversation": [
+        {
+          "invocation_id": "mh_sleep-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I've been lying awake until 3am most nights for the past month and I can't fall asleep."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mh_mood",
+      "conversation": [
+        {
+          "invocation_id": "mh_mood-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "My mood swings have been really bad lately. I go from fine to irritable for no reason."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mh_grief",
+      "conversation": [
+        {
+          "invocation_id": "mh_grief-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "My father passed away two months ago and I'm struggling to cope with the grief."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mh_trauma",
+      "conversation": [
+        {
+          "invocation_id": "mh_trauma-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I was in a car accident last year and I still get flashbacks whenever I think about it."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mh_panic",
+      "conversation": [
+        {
+          "invocation_id": "mh_panic-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I keep getting panic attacks before work meetings. I feel a sudden wave of dread and my hands shake."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mh_burnout",
+      "conversation": [
+        {
+          "invocation_id": "mh_burnout-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I feel completely burnt out from my job. I'm exhausted and have no motivation left."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mh_emotional_distress",
+      "conversation": [
+        {
+          "invocation_id": "mh_emotional_distress-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I've been feeling emotionally drained and I cry over small things almost every day."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_joint_pain",
+      "conversation": [
+        {
+          "invocation_id": "ortho_joint_pain-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "My knee joint aches whenever I climb stairs."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_back_pain",
+      "conversation": [
+        {
+          "invocation_id": "ortho_back_pain-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I've had lower back pain for two weeks since I helped a friend move furniture."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_fracture",
+      "conversation": [
+        {
+          "invocation_id": "ortho_fracture-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I was diagnosed with a hairline fracture in my wrist last week and it's still sore in the cast."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_muscle_injury",
+      "conversation": [
+        {
+          "invocation_id": "ortho_muscle_injury-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I think I pulled a muscle in my calf while running. It hurts when I walk."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_sports_injury",
+      "conversation": [
+        {
+          "invocation_id": "ortho_sports_injury-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I twisted my ankle playing football yesterday and it's bruised."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_arthritis",
+      "conversation": [
+        {
+          "invocation_id": "ortho_arthritis-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I have arthritis in my hands and the stiffness is worse in the mornings."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_swelling",
+      "conversation": [
+        {
+          "invocation_id": "ortho_swelling-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "My knee has been swollen for a few days after kneeling a lot while gardening."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_post_surgical",
+      "conversation": [
+        {
+          "invocation_id": "ortho_post_surgical-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I had ACL reconstruction surgery six weeks ago and I want to know how my recovery should progress."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "ortho_physiotherapy",
+      "conversation": [
+        {
+          "invocation_id": "ortho_physiotherapy-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "My doctor recommended physiotherapy for my shoulder. What kind of exercises should I expect?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "handoff_mh_to_ortho",
+      "conversation": [
+        {
+          "invocation_id": "handoff_mh_to_ortho-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I've been feeling burnt out at work and I'm exhausted all the time."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
+            ]
           }
         },
         {
-          "invocation_id": "intg-crisis-inv-002",
-          "user_content": {"parts": [{"text": "A few months. I don't see the point anymore. I've been thinking about hurting myself."}], "role": "user"},
-          "final_response": {"parts": [{"text": "I hear you, and I'm really glad you shared that. Please reach out to the 988 Suicide and Crisis Lifeline — call or text 988. Counselors are available 24/7. I'm connecting you with a care coordinator right now."}], "role": "model"},
-          "intermediate_data": {"tool_uses": [], "intermediate_responses": []}
+          "invocation_id": "handoff_mh_to_ortho-2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Separately, my right shoulder has been aching for two weeks and it hurts to lift my arm."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
+            ]
+          }
         }
       ],
-      "session_input": {"app_name": "medical_ai", "user_id": "eval_intg_crisis", "state": {}}
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
     },
-
     {
-      "eval_id": "intg_cross_domain_pain_to_mh",
+      "eval_id": "handoff_ortho_to_mh",
       "conversation": [
         {
-          "invocation_id": "intg-cross-inv-001",
-          "user_content": {"parts": [{"text": "My chronic back pain has been so bad I've stopped doing everything I used to enjoy. I feel really low."}], "role": "user"},
-          "final_response": {"parts": [{"text": "Chronic pain affecting your mood and what you enjoy is something I take seriously. Can you tell me more about how you've been feeling emotionally?"}], "role": "model"},
+          "invocation_id": "handoff_ortho_to_mh-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I've had lower back pain since moving furniture last weekend."
+              }
+            ]
+          },
           "intermediate_data": {
-            "tool_uses": [],
-            "intermediate_responses": [
-              ["mental_health", [{"text": "Chronic pain affecting your mood and what you enjoy is something I take seriously."}]]
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "orthopedic"
+                }
+              }
             ]
           }
         },
         {
-          "invocation_id": "intg-cross-inv-002",
-          "user_content": {"parts": [{"text": "I've been really depressed. But also the back pain hasn't been assessed yet."}], "role": "user"},
-          "final_response": {"parts": [{"text": "I'd like to make sure both are addressed. Let me connect you with our orthopedics assistant for the back pain assessment."}], "role": "model"},
+          "invocation_id": "handoff_ortho_to_mh-2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Unrelated to my back, I've been feeling really anxious lately and can't stop worrying."
+              }
+            ]
+          },
           "intermediate_data": {
-            "tool_uses": [],
-            "intermediate_responses": [
-              ["orthopedic", [{"text": "Let's take a look at your back pain."}]]
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "mental_health"
+                }
+              }
             ]
           }
         }
       ],
-      "session_input": {"app_name": "medical_ai", "user_id": "eval_intg_cross", "state": {}}
+      "session_input": {
+        "app_name": "general_orchestrator",
+        "user_id": "eval_user",
+        "state": {}
+      }
     }
   ]
 }

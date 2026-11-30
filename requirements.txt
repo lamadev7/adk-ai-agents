@@ -4,6 +4,7 @@ uvicorn[standard]==0.40.0
 pydantic==2.12.5
 pydantic-settings==2.16.3
 httpx==0.28.1
+python-dotenv==1.2.4
 
 # Agents (ADK pulls in mcp; [eval] adds AgentEvaluator deps)
 google-adk[eval]==1.23.0

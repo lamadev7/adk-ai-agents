@@ -7,7 +7,7 @@ class TestOrchestrator:
     async def test_routing(self):
         """Routes mental health and orthopedic complaints to the correct sub-agent in one turn."""
         await AgentEvaluator.evaluate(
-            agent_module="app.agents.general.agent",
+            agent_module="evals.general.agent",
             eval_dataset_file_path_or_dir="evals/general/routing.test.json",
         )
         
